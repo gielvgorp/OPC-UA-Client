@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="UaConnect/UaConnect.csproj" />
+  <Project Path="UaConnect.Application/UaConnect.Application.csproj" Id="7f053a9e-b04b-491f-8494-f7349a106e81" />
+  <Project Path="UaConnect.Infrastructure/UaConnect.Infrastructure.csproj" Id="c7588213-fc83-41d8-9221-4e7bd4ef1059" />
+  <Project Path="UaConnect.Tests/UaConnect.Tests.csproj" Id="2f7dd358-c27e-49fd-ab76-a03691013c85" />
+  <Project Path="UaConnect/UaConnect.WinForms.csproj" />
 </Solution>
