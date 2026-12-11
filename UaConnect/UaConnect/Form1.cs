@@ -16,5 +16,10 @@ namespace UaConnect
         {
 
         }
+
+        private void btnReadValue_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -129,7 +129,7 @@
             grpAddressSpace.Controls.Add(tvAddressSpace);
             grpAddressSpace.Location = new Point(15, 88);
             grpAddressSpace.Name = "grpAddressSpace";
-            grpAddressSpace.Size = new Size(200, 468);
+            grpAddressSpace.Size = new Size(291, 468);
             grpAddressSpace.TabIndex = 1;
             grpAddressSpace.TabStop = false;
             grpAddressSpace.Text = "Address Space";
@@ -140,7 +140,7 @@
             tvAddressSpace.Enabled = false;
             tvAddressSpace.Location = new Point(6, 22);
             tvAddressSpace.Name = "tvAddressSpace";
-            tvAddressSpace.Size = new Size(188, 437);
+            tvAddressSpace.Size = new Size(279, 437);
             tvAddressSpace.TabIndex = 0;
             // 
             // grpNodeDetails
@@ -148,9 +148,9 @@
             grpNodeDetails.Controls.Add(btnReadValue);
             grpNodeDetails.Controls.Add(pgNodeDetails);
             grpNodeDetails.Controls.Add(btnSubscribe);
-            grpNodeDetails.Location = new Point(221, 88);
+            grpNodeDetails.Location = new Point(312, 88);
             grpNodeDetails.Name = "grpNodeDetails";
-            grpNodeDetails.Size = new Size(948, 219);
+            grpNodeDetails.Size = new Size(857, 219);
             grpNodeDetails.TabIndex = 2;
             grpNodeDetails.TabStop = false;
             grpNodeDetails.Text = "Node Details";
@@ -169,10 +169,13 @@
             // 
             pgNodeDetails.BackColor = SystemColors.Control;
             pgNodeDetails.Enabled = false;
+            pgNodeDetails.HelpVisible = false;
             pgNodeDetails.Location = new Point(3, 19);
             pgNodeDetails.Name = "pgNodeDetails";
+            pgNodeDetails.PropertySort = PropertySort.Categorized;
             pgNodeDetails.Size = new Size(942, 166);
             pgNodeDetails.TabIndex = 0;
+            pgNodeDetails.ToolbarVisible = false;
             // 
             // btnSubscribe
             // 
@@ -191,9 +194,9 @@
             grpMonitoredItems.Controls.Add(nudSamplingInterval);
             grpMonitoredItems.Controls.Add(btnUnsubscribe);
             grpMonitoredItems.Controls.Add(dgvMonitoredItems);
-            grpMonitoredItems.Location = new Point(221, 313);
+            grpMonitoredItems.Location = new Point(312, 313);
             grpMonitoredItems.Name = "grpMonitoredItems";
-            grpMonitoredItems.Size = new Size(948, 246);
+            grpMonitoredItems.Size = new Size(857, 246);
             grpMonitoredItems.TabIndex = 3;
             grpMonitoredItems.TabStop = false;
             grpMonitoredItems.Text = "Monitored Items";
@@ -219,6 +222,7 @@
             // 
             // btnUnsubscribe
             // 
+            btnUnsubscribe.Enabled = false;
             btnUnsubscribe.Location = new Point(7, 215);
             btnUnsubscribe.Name = "btnUnsubscribe";
             btnUnsubscribe.Size = new Size(86, 23);
@@ -230,11 +234,15 @@
             // 
             dgvMonitoredItems.AllowUserToAddRows = false;
             dgvMonitoredItems.AllowUserToDeleteRows = false;
+            dgvMonitoredItems.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvMonitoredItems.BackgroundColor = Color.White;
             dgvMonitoredItems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvMonitoredItems.Columns.AddRange(new DataGridViewColumn[] { colDisplayName, colNodeId, colValue, colStatusCode, colSourceTimestamp, colServerTimestamp });
             dgvMonitoredItems.Location = new Point(6, 22);
+            dgvMonitoredItems.MultiSelect = false;
             dgvMonitoredItems.Name = "dgvMonitoredItems";
             dgvMonitoredItems.ReadOnly = true;
+            dgvMonitoredItems.RowHeadersVisible = false;
             dgvMonitoredItems.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvMonitoredItems.Size = new Size(936, 187);
             dgvMonitoredItems.TabIndex = 0;
@@ -243,31 +251,37 @@
             // 
             colDisplayName.HeaderText = "Display Name";
             colDisplayName.Name = "colDisplayName";
+            colDisplayName.ReadOnly = true;
             // 
             // colNodeId
             // 
             colNodeId.HeaderText = "Node ID";
             colNodeId.Name = "colNodeId";
+            colNodeId.ReadOnly = true;
             // 
             // colValue
             // 
             colValue.HeaderText = "Value";
             colValue.Name = "colValue";
+            colValue.ReadOnly = true;
             // 
             // colStatusCode
             // 
             colStatusCode.HeaderText = "Status Code";
             colStatusCode.Name = "colStatusCode";
+            colStatusCode.ReadOnly = true;
             // 
             // colSourceTimestamp
             // 
             colSourceTimestamp.HeaderText = "Source Timestamp";
             colSourceTimestamp.Name = "colSourceTimestamp";
+            colSourceTimestamp.ReadOnly = true;
             // 
             // colServerTimestamp
             // 
             colServerTimestamp.HeaderText = "Server Timestamp";
             colServerTimestamp.Name = "colServerTimestamp";
+            colServerTimestamp.ReadOnly = true;
             // 
             // grpActivityLog
             // 
