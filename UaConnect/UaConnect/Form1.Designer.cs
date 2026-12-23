@@ -53,7 +53,7 @@
             colServerTimestamp = new DataGridViewTextBoxColumn();
             grpActivityLog = new GroupBox();
             btnClearLog = new Button();
-            richTextBox1 = new RichTextBox();
+            rtbActivityLog = new RichTextBox();
             StatusStrip = new StatusStrip();
             tslConnectionStatus = new ToolStripStatusLabel();
             tslMonitoredItems = new ToolStripStatusLabel();
@@ -97,6 +97,7 @@
             btnConnect.TabIndex = 3;
             btnConnect.Text = "Connect";
             btnConnect.UseVisualStyleBackColor = true;
+            btnConnect.Click += btnConnect_Click;
             // 
             // btnDisconnect
             // 
@@ -107,6 +108,7 @@
             btnDisconnect.TabIndex = 2;
             btnDisconnect.Text = "Disconnect";
             btnDisconnect.UseVisualStyleBackColor = true;
+            btnDisconnect.Click += btnDisconnect_Click;
             // 
             // txbEndpoint
             // 
@@ -114,6 +116,7 @@
             txbEndpoint.Name = "txbEndpoint";
             txbEndpoint.Size = new Size(992, 23);
             txbEndpoint.TabIndex = 1;
+            txbEndpoint.Text = "opc.tcp://desktop-e0sqvqs:62541/Quickstarts/ReferenceServer";
             // 
             // lblEndpoint
             // 
@@ -133,7 +136,6 @@
             grpAddressSpace.TabIndex = 1;
             grpAddressSpace.TabStop = false;
             grpAddressSpace.Text = "Address Space";
-            grpAddressSpace.Enter += grpAddressSpace_Enter;
             // 
             // tvAddressSpace
             // 
@@ -142,6 +144,8 @@
             tvAddressSpace.Name = "tvAddressSpace";
             tvAddressSpace.Size = new Size(279, 437);
             tvAddressSpace.TabIndex = 0;
+            tvAddressSpace.BeforeExpand += tvAddressSpace_BeforeExpand;
+            tvAddressSpace.AfterSelect += tvAddressSpace_AfterSelect;
             // 
             // grpNodeDetails
             // 
@@ -164,6 +168,7 @@
             btnReadValue.TabIndex = 6;
             btnReadValue.Text = "Read value";
             btnReadValue.UseVisualStyleBackColor = true;
+            btnReadValue.Click += btnReadValue_Click;
             // 
             // pgNodeDetails
             // 
@@ -186,7 +191,6 @@
             btnSubscribe.TabIndex = 5;
             btnSubscribe.Text = "Subscribe";
             btnSubscribe.UseVisualStyleBackColor = true;
-            btnSubscribe.Click += btnSubscribe_Click;
             // 
             // grpMonitoredItems
             // 
@@ -286,7 +290,7 @@
             // grpActivityLog
             // 
             grpActivityLog.Controls.Add(btnClearLog);
-            grpActivityLog.Controls.Add(richTextBox1);
+            grpActivityLog.Controls.Add(rtbActivityLog);
             grpActivityLog.Location = new Point(12, 553);
             grpActivityLog.Name = "grpActivityLog";
             grpActivityLog.Size = new Size(1154, 183);
@@ -302,15 +306,16 @@
             btnClearLog.TabIndex = 10;
             btnClearLog.Text = "Clear";
             btnClearLog.UseVisualStyleBackColor = true;
+            btnClearLog.Click += btnClearLog_Click;
             // 
-            // richTextBox1
+            // rtbActivityLog
             // 
-            richTextBox1.Location = new Point(6, 22);
-            richTextBox1.Name = "richTextBox1";
-            richTextBox1.ReadOnly = true;
-            richTextBox1.Size = new Size(1142, 127);
-            richTextBox1.TabIndex = 0;
-            richTextBox1.Text = "";
+            rtbActivityLog.Location = new Point(6, 22);
+            rtbActivityLog.Name = "rtbActivityLog";
+            rtbActivityLog.ReadOnly = true;
+            rtbActivityLog.Size = new Size(1142, 127);
+            rtbActivityLog.TabIndex = 0;
+            rtbActivityLog.Text = "";
             // 
             // StatusStrip
             // 
@@ -393,7 +398,7 @@
         private DataGridViewTextBoxColumn colStatusCode;
         private DataGridViewTextBoxColumn colSourceTimestamp;
         private DataGridViewTextBoxColumn colServerTimestamp;
-        private RichTextBox richTextBox1;
+        private RichTextBox rtbActivityLog;
         private Button btnClearLog;
         private StatusStrip StatusStrip;
         private ToolStripStatusLabel tslConnectionStatus;
